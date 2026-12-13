@@ -1,0 +1,17 @@
+.claude/
+.history/
+__pycache__/
+*.py[cod]
+*.kicad_prl
+*.lck
+*.tmp
+*.bak
+fp-info-cache
+
+/hw/telescopetracker/old_test/
+/hw/telescopetracker/routing_work/
+/hw/telescopetracker/telescopetracker-backups/
+/hw/telescopetracker/drc-*.txt
+/hw/telescopetracker/netlist_*.net
+/hw/telescopetracker/scratchpad.md
+/hw/telescopetracker/telescopetracker.zip

@@ -1,0 +1,113 @@
+(footprint "SW_Slide_SPDT_Angled_P5.08mm"
+  (version 20221018)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (tedit 65000000)
+  (descr "Interruptor conmutador deslizante acodado SPDT paso 5.08mm cuerpo 13mm")
+  (tags "switch slide SPDT horizontal right-angle 5.08mm THT")
+  (attr through_hole)
+  (fp_text reference "SW**"
+    (at 5.08 -4.0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)
+      )
+    )
+  )
+  (fp_text value "SW_Slide_SPDT_RA"
+    (at 5.08 6.5)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)
+      )
+    )
+  )
+  (fp_rect
+    (start -1.46 -2.5)
+    (end 11.62 3.0)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "F.Fab")
+    (fill none)
+  )
+  (fp_line
+    (start -1.58 -2.62)
+    (end 11.74 -2.62)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+  )
+  (fp_line
+    (start 11.74 -2.62)
+    (end 11.74 3.12)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+  )
+  (fp_line
+    (start 11.74 3.12)
+    (end -1.58 3.12)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+  )
+  (fp_line
+    (start -1.58 3.12)
+    (end -1.58 -2.62)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+  )
+  (fp_rect
+    (start 3.58 3.12)
+    (end 6.58 6.0)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (fill none)
+  )
+  (fp_rect
+    (start -1.83 -2.87)
+    (end 11.99 6.25)
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (layer "F.CrtYd")
+    (fill none)
+  )
+  (pad "1" thru_hole rect
+    (at 0 0)
+    (size 2.1 2.1)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+  )
+  (pad "2" thru_hole oval
+    (at 5.08 0)
+    (size 2.1 2.1)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+  )
+  (pad "3" thru_hole oval
+    (at 10.16 0)
+    (size 2.1 2.1)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+  )
+)

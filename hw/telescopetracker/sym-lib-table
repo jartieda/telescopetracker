@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "TMC2209")(type "KiCad")(uri "${KIPRJMOD}/TMC2209-LA.kicad_sym")(options "")(descr ""))
+  (lib (name "RJ9")(type "KiCad")(uri "${KIPRJMOD}/87180-044LF.kicad_sym")(options "")(descr ""))
+)
