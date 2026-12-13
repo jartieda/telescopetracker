@@ -1,15 +1,17 @@
-"""Control manual de los dos canales TelescopeTracker con los TMC2209.
+"""Manual control of two motor axes for a telescope using an ESP32-WROOM-32.
 
-Botones activos a nivel bajo: Norte/Sur controlan U2; Este/Oeste controlan U3.
-Una pulsacion arranca el eje hacia ese lado, con una rampa hasta 1000 Hz.
-Cada nueva pulsacion del mismo boton suma 1000 Hz, hasta 5000 Hz. El boton
-contrario, o ambos botones a la vez, paran el eje tras el antirrebote.
-La siguiente pulsacion elige de nuevo el sentido. Soltar no para el motor.
-El PWM acelera 900 Hz cada 2 segundos; ajustar la velocidad y la rampa
-a la mecanica.
-Comenzar las pruebas con una velocidad baja y sin carga.
-VREF usa los DAC GPIO25 y GPIO26; comprobar la tension real antes de conectar
-los motores, ya que el DAC y los componentes pueden tener tolerancias.
+Buttons active low: North/South control U2; East/West control U3.
+One press starts motion toward that direction; the target STEP frequency
+rises from 1 kHz with acceleration ramping. Each additional press of the same
+button adds 1 kHz, up to 5 kHz maximum. The opposite button or both buttons
+stop the axis after debounce. The next press selects a new direction.
+Releasing the button does not stop the motor.
+
+PWM accelerates by 900 Hz every 2 seconds; adjust speed and ramp to match
+your mechanics. Start testing at low speed with no load.
+
+VREF uses DAC GPIO25 and GPIO26; verify actual voltage before connecting motors,
+as DAC and components may have tolerances.
 """
 
 import time
@@ -145,20 +147,20 @@ def _update_axis(axis, now):
 def run():
     axes = []
     try:
-        # U2 (Norte/Sur): EN=IO16, STEP=IO23, DIR=IO22, N=IO13, S=IO14
-        # Cableado actual: STEP=IO22, DIR=IO23.
+        # U2 (North/South): EN=IO16, STEP=IO23, DIR=IO22, N=IO13, S=IO14
+        # Current wiring: STEP=IO22, DIR=IO23.
         axes.append(_make_axis(16, 22, 23, 13, 14))
 
-        # U3 (Este/Oeste): EN=IO17, STEP=IO19, DIR=IO18, E=IO27, W=IO32
+        # U3 (East/West): EN=IO17, STEP=IO19, DIR=IO18, E=IO27, W=IO32
         axes.append(_make_axis(17, 19, 18, 27, 32))
-        print("Control TelescopeTracker: pulsaciones de {} a {} Hz."
+        print("TelescopeTracker control: press frequencies from {} to {} Hz."
               .format(SPEED_STEP_HZ, MAX_FREQ_HZ))
-        print("N/S: canal 1; E/O: canal 2. Boton contrario: parada.")
-        print("El motor sigue funcionando al soltar el boton.")
-        print("Ctrl+C para salir.")
+        print("N/S: axis 1; E/W: axis 2. Opposite button stops the axis.")
+        print("Motor continues running when button is released.")
+        print("Ctrl+C to exit.")
 
         if not isinstance(VREF_DAC_VALUE, int) or not 0 <= VREF_DAC_VALUE <= MAX_DAC_VALUE:
-            raise ValueError("VREF_DAC_VALUE debe ser un entero entre 0 y {}"
+            raise ValueError("VREF_DAC_VALUE must be an integer between 0 and {}"
                              .format(MAX_DAC_VALUE))
         dacs = (DAC(Pin(25)), DAC(Pin(26)))
         for dac in dacs:
@@ -171,7 +173,7 @@ def run():
                 _update_axis(axis, now)
             time.sleep_ms(POLL_INTERVAL_MS)
     except KeyboardInterrupt:
-        print("\nParada solicitada.")
+        print("\nStop requested.")
     finally:
         for axis in axes:
             _stop_axis(axis)
